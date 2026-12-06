@@ -107,9 +107,13 @@ void eruptor::hardware::Pipelines::Create_graphics_pipelines(Device& device, Swa
     Create_text_pipeline(device, swapchain, resource_manager, dynamic_state_info, triangle_input_assembly, rasterizer, debug_text_depth_stencil, multisampling, viewport_state, debug_text_color_blending, depth_format);
 }
 
+#include <iostream>
+
+
 void eruptor::hardware::Pipelines::Create_opaque_pipeline(Device & device, Swapchain & swapchain, Uniform_buffers & uniforms_buffers, Resource_manager & resource_manager, vk::PipelineDynamicStateCreateInfo dynamic_state_info, vk::PipelineInputAssemblyStateCreateInfo input_assembly, vk::PipelineRasterizationStateCreateInfo rasterizer, vk::PipelineDepthStencilStateCreateInfo depth_stencil, vk::PipelineMultisampleStateCreateInfo multisampling, vk::PipelineViewportStateCreateInfo viewport_state, vk::PipelineColorBlendStateCreateInfo color_blending, vk::Format depth_format)
 {
-    vk::raii::ShaderModule shader_module = Create_shader_module(device, Read_file("./_deps/engine-build/hardware/shaders/opaque_shader.spv"));
+    std::filesystem::path opaque_path{ std::filesystem::path{SHADERS_PATH} / "opaque_shader.spv"};
+    vk::raii::ShaderModule shader_module = Create_shader_module(device, Read_file(opaque_path));
 
     vk::PipelineShaderStageCreateInfo vertex_shader_stage_info{};
     vertex_shader_stage_info.setStage( vk::ShaderStageFlagBits::eVertex );
@@ -169,7 +173,8 @@ void eruptor::hardware::Pipelines::Create_opaque_pipeline(Device & device, Swapc
 
 void eruptor::hardware::Pipelines::Create_light_source_pipeline(Device & device, Swapchain & swapchain, Uniform_buffers & uniforms_buffers, Resource_manager & resource_manager, vk::PipelineDynamicStateCreateInfo dynamic_state_info, vk::PipelineInputAssemblyStateCreateInfo input_assembly, vk::PipelineRasterizationStateCreateInfo rasterizer, vk::PipelineDepthStencilStateCreateInfo depth_stencil, vk::PipelineMultisampleStateCreateInfo multisampling, vk::PipelineViewportStateCreateInfo viewport_state, vk::PipelineColorBlendStateCreateInfo color_blending, vk::Format depth_format)
 {
-    vk::raii::ShaderModule shader_module = Create_shader_module(device, Read_file("./_deps/engine-build/hardware/shaders/light_source_shader.spv"));
+    std::filesystem::path light_source_path{ std::filesystem::path{SHADERS_PATH} / "light_source_shader.spv"};
+    vk::raii::ShaderModule shader_module = Create_shader_module(device, Read_file(light_source_path));
 
     vk::PipelineShaderStageCreateInfo vertex_shader_stage_info{};
     vertex_shader_stage_info.setStage( vk::ShaderStageFlagBits::eVertex );
@@ -226,10 +231,10 @@ void eruptor::hardware::Pipelines::Create_light_source_pipeline(Device & device,
     pipelines[ std::to_underlying( Pipeline_id::LIGHT_SOURCE ) ].emplace( device.Get_device_handle(), nullptr, pipeline_create_info_chain.get<vk::GraphicsPipelineCreateInfo>() );
 }
 
-
 void eruptor::hardware::Pipelines::Create_debug_pipeline(Device & device, Swapchain & swapchain, Uniform_buffers & uniforms_buffers, vk::PipelineDynamicStateCreateInfo dynamic_state_info, vk::PipelineInputAssemblyStateCreateInfo input_assembly, vk::PipelineRasterizationStateCreateInfo rasterizer, vk::PipelineDepthStencilStateCreateInfo depth_stencil, vk::PipelineMultisampleStateCreateInfo multisampling, vk::PipelineViewportStateCreateInfo viewport_state, vk::PipelineColorBlendStateCreateInfo color_blending, vk::Format depth_format)
 {
-    vk::raii::ShaderModule shader_module = Create_shader_module(device, Read_file("./_deps/engine-build/hardware/shaders/debug_shader.spv"));
+    std::filesystem::path debug_path{ std::filesystem::path{SHADERS_PATH} / "debug_shader.spv"};
+    vk::raii::ShaderModule shader_module = Create_shader_module(device, Read_file(debug_path));
 
     vk::PipelineShaderStageCreateInfo vertex_shader_stage_info{};
     vertex_shader_stage_info.setStage( vk::ShaderStageFlagBits::eVertex );
@@ -283,7 +288,8 @@ void eruptor::hardware::Pipelines::Create_debug_pipeline(Device & device, Swapch
 
 void eruptor::hardware::Pipelines::Create_text_pipeline(Device & device, Swapchain & swapchain, Resource_manager & resource_manager, vk::PipelineDynamicStateCreateInfo dynamic_state_info, vk::PipelineInputAssemblyStateCreateInfo input_assembly, vk::PipelineRasterizationStateCreateInfo rasterizer, vk::PipelineDepthStencilStateCreateInfo depth_stencil, vk::PipelineMultisampleStateCreateInfo multisampling, vk::PipelineViewportStateCreateInfo viewport_state, vk::PipelineColorBlendStateCreateInfo color_blending, vk::Format depth_format)
 {
-    vk::raii::ShaderModule shader_module = Create_shader_module(device, Read_file("./_deps/engine-build/hardware/shaders/text_shader.spv"));
+    std::filesystem::path text_path{ std::filesystem::path{SHADERS_PATH} / "text_shader.spv"};
+    vk::raii::ShaderModule shader_module = Create_shader_module(device, Read_file(text_path));
 
     vk::PipelineShaderStageCreateInfo vertex_shader_stage_info{};
     vertex_shader_stage_info.setStage( vk::ShaderStageFlagBits::eVertex );

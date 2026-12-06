@@ -40,6 +40,8 @@ set(EVENT_SRC ${CMAKE_CURRENT_LIST_DIR}/src/event/event_manager.cpp
               ${CMAKE_CURRENT_LIST_DIR}/src/event/event_listener.cpp
 )
 
+set(ERUPTOR_SHADER_PATH "" CACHE PATH "Path of shaders directory in engine.")
+
 Make_library(TARGET eruptor_event
 LIBRARIES_TO_LINK_PUB project_compiler_warmings
 SOURCES EVENT_SRC
@@ -54,6 +56,7 @@ COMPILATION_FEATURES cxx_std_23)
 add_dependencies(eruptor_hardware opaque_shader debug_shader text_shader light_source_shader)
 target_include_directories(eruptor_hardware PUBLIC ${vmahpp_SOURCE_DIR})
 target_include_directories(eruptor_hardware PUBLIC ${vmahpp_SOURCE_DIR}/include)
+target_compile_definitions(eruptor_hardware PRIVATE SHADERS_PATH="${ERUPTOR_SHADER_PATH}")
 
 add_slang_shader_target(opaque_shader SOURCES ${CMAKE_CURRENT_LIST_DIR}/shaders_src/opaque.slang)
 add_slang_shader_target(debug_shader SOURCES ${CMAKE_CURRENT_LIST_DIR}/shaders_src/debug.slang)

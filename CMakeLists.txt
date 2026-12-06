@@ -4,6 +4,7 @@ project(eruptor)
 include(${CMAKE_SOURCE_DIR}/cmake/modules/libs_maker.cmake)
 
 option(ERUPTOR_BUILD_TESTS "Build eruptor unit tests" OFF)
+option(ERUPTOR_BUILD_EDITOR "Build level editor" OFF)
 
 find_package(Vulkan REQUIRED)
 find_package(assimp REQUIRED)
@@ -54,6 +55,10 @@ SOURCES ENGINE_SRC
 LIBRARIES_TO_LINK_PRIV eruptor_hardware eruptor_event project_compiler_warmings
 LIBRARIES_TO_LINK_PUB eruptor_resource eruptor_renderer eruptor_physic
 COMPILATION_FEATURES cxx_std_23)
+
+if(ERUPTOR_BUILD_EDITOR)
+    add_subdirectory(editor/)
+endif()
 
 if(ERUPTOR_BUILD_TESTS)
     include(CTest)
