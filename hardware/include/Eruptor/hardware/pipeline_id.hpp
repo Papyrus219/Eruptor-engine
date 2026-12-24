@@ -12,6 +12,7 @@ enum class Pipeline_id: uint8_t
     LIGHT_SOURCE,
     DEBUG,
     TEXT,
+    FLAT_2D,
     COUNT
 };
 

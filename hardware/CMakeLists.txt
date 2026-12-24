@@ -4,6 +4,8 @@ include(FetchContent)
 include(${CMAKE_SOURCE_DIR}/cmake/modules/libs_maker.cmake)
 include(${CMAKE_SOURCE_DIR}/cmake/modules/shader.cmake)
 
+set(ERUPTOR_SHADER_DIR_PATH "" CACHE PATH "Path to compiled shader files.")
+
 find_package(Vulkan REQUIRED)
 find_package(glfw3 REQUIRED)
 find_package(glm REQUIRED)
@@ -54,6 +56,7 @@ COMPILATION_FEATURES cxx_std_23)
 add_dependencies(eruptor_hardware opaque_shader debug_shader text_shader light_source_shader)
 target_include_directories(eruptor_hardware PUBLIC ${vmahpp_SOURCE_DIR})
 target_include_directories(eruptor_hardware PUBLIC ${vmahpp_SOURCE_DIR}/include)
+target_compile_definitions(eruptor_hardware PRIVATE SHADERS_DIR="${ERUPTOR_SHADER_DIR_PATH}")
 
 add_slang_shader_target(opaque_shader SOURCES ${CMAKE_CURRENT_LIST_DIR}/shaders_src/opaque.slang)
 add_slang_shader_target(debug_shader SOURCES ${CMAKE_CURRENT_LIST_DIR}/shaders_src/debug.slang)
