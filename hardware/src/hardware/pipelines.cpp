@@ -62,12 +62,12 @@ void eruptor::hardware::Pipelines::Create_graphics_pipelines(Device& device, Swa
     standard_depth_stencil.depthBoundsTestEnable = vk::False;
     standard_depth_stencil.stencilTestEnable = vk::False;
 
-    vk::PipelineDepthStencilStateCreateInfo debug_text_depth_stencil{};
-    debug_text_depth_stencil.setDepthTestEnable( vk::False );
-    debug_text_depth_stencil.setDepthWriteEnable( vk::False );
-    debug_text_depth_stencil.setDepthCompareOp( vk::CompareOp::eLess );
-    debug_text_depth_stencil.setDepthBoundsTestEnable( vk::False );
-    debug_text_depth_stencil.setStencilTestEnable( vk::False );
+    vk::PipelineDepthStencilStateCreateInfo debug_text_2d_depth_stencil{};
+    debug_text_2d_depth_stencil.setDepthTestEnable( vk::False );
+    debug_text_2d_depth_stencil.setDepthWriteEnable( vk::False );
+    debug_text_2d_depth_stencil.setDepthCompareOp( vk::CompareOp::eLess );
+    debug_text_2d_depth_stencil.setDepthBoundsTestEnable( vk::False );
+    debug_text_2d_depth_stencil.setStencilTestEnable( vk::False );
 
     vk::PipelineColorBlendAttachmentState standard_color_blend_attachment{};
     standard_color_blend_attachment.blendEnable = vk::False;
@@ -79,32 +79,32 @@ void eruptor::hardware::Pipelines::Create_graphics_pipelines(Device& device, Swa
     standard_color_blend_attachment.alphaBlendOp = vk::BlendOp::eAdd;
     standard_color_blend_attachment.colorWriteMask = vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG | vk::ColorComponentFlagBits::eB | vk::ColorComponentFlagBits::eA;
 
-    vk::PipelineColorBlendAttachmentState debug_text_color_blend_attachment{};
-    debug_text_color_blend_attachment.setBlendEnable( vk::True );
-    debug_text_color_blend_attachment.setSrcColorBlendFactor( vk::BlendFactor::eSrcAlpha );
-    debug_text_color_blend_attachment.setDstColorBlendFactor( vk::BlendFactor::eOneMinusSrcAlpha );
-    debug_text_color_blend_attachment.setColorBlendOp( vk::BlendOp::eAdd );
-    debug_text_color_blend_attachment.srcAlphaBlendFactor = vk::BlendFactor::eOne;
-    debug_text_color_blend_attachment.dstAlphaBlendFactor = vk::BlendFactor::eZero;
-    debug_text_color_blend_attachment.alphaBlendOp = vk::BlendOp::eAdd;
-    debug_text_color_blend_attachment.colorWriteMask = vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG | vk::ColorComponentFlagBits::eB | vk::ColorComponentFlagBits::eA;
+    vk::PipelineColorBlendAttachmentState debug_text_2d_color_blend_attachment{};
+    debug_text_2d_color_blend_attachment.setBlendEnable( vk::True );
+    debug_text_2d_color_blend_attachment.setSrcColorBlendFactor( vk::BlendFactor::eSrcAlpha );
+    debug_text_2d_color_blend_attachment.setDstColorBlendFactor( vk::BlendFactor::eOneMinusSrcAlpha );
+    debug_text_2d_color_blend_attachment.setColorBlendOp( vk::BlendOp::eAdd );
+    debug_text_2d_color_blend_attachment.srcAlphaBlendFactor = vk::BlendFactor::eOne;
+    debug_text_2d_color_blend_attachment.dstAlphaBlendFactor = vk::BlendFactor::eZero;
+    debug_text_2d_color_blend_attachment.alphaBlendOp = vk::BlendOp::eAdd;
+    debug_text_2d_color_blend_attachment.colorWriteMask = vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG | vk::ColorComponentFlagBits::eB | vk::ColorComponentFlagBits::eA;
 
     vk::PipelineColorBlendStateCreateInfo standard_color_blending{};
     standard_color_blending.logicOpEnable = vk::False;
     standard_color_blending.logicOp = vk::LogicOp::eCopy;
     standard_color_blending.setAttachments( standard_color_blend_attachment );
 
-    vk::PipelineColorBlendStateCreateInfo debug_text_color_blending{};
-    debug_text_color_blending.logicOpEnable = vk::False;
-    debug_text_color_blending.logicOp = vk::LogicOp::eCopy;
-    debug_text_color_blending.setAttachments( debug_text_color_blend_attachment );
+    vk::PipelineColorBlendStateCreateInfo debug_text_2d_color_blending{};
+    debug_text_2d_color_blending.logicOpEnable = vk::False;
+    debug_text_2d_color_blending.logicOp = vk::LogicOp::eCopy;
+    debug_text_2d_color_blending.setAttachments( debug_text_2d_color_blend_attachment );
 
     auto depth_format = swapchain.Find_depth_format(device);
 
     Create_opaque_pipeline(device, swapchain, uniforms_buffers, resource_manager, dynamic_state_info, triangle_input_assembly, rasterizer, standard_depth_stencil, multisampling, viewport_state, standard_color_blending, depth_format);
     Create_light_source_pipeline(device, swapchain, uniforms_buffers, resource_manager, dynamic_state_info, triangle_input_assembly, rasterizer, standard_depth_stencil, multisampling, viewport_state, standard_color_blending, depth_format);
-    Create_debug_pipeline(device, swapchain, uniforms_buffers, dynamic_state_info, line_input_assembly, rasterizer, debug_text_depth_stencil, multisampling, viewport_state, debug_text_color_blending, depth_format);
-    Create_text_pipeline(device, swapchain, resource_manager, dynamic_state_info, triangle_input_assembly, rasterizer, debug_text_depth_stencil, multisampling, viewport_state, debug_text_color_blending, depth_format);
+    Create_debug_pipeline(device, swapchain, uniforms_buffers, dynamic_state_info, line_input_assembly, rasterizer, debug_text_2d_depth_stencil, multisampling, viewport_state, debug_text_2d_color_blending, depth_format);
+    Create_text_pipeline(device, swapchain, resource_manager, dynamic_state_info, triangle_input_assembly, rasterizer, debug_text_2d_depth_stencil, multisampling, viewport_state, debug_text_2d_color_blending, depth_format);
 }
 
 void eruptor::hardware::Pipelines::Create_opaque_pipeline(Device & device, Swapchain & swapchain, Uniform_buffers & uniforms_buffers, Resource_manager & resource_manager, vk::PipelineDynamicStateCreateInfo dynamic_state_info, vk::PipelineInputAssemblyStateCreateInfo input_assembly, vk::PipelineRasterizationStateCreateInfo rasterizer, vk::PipelineDepthStencilStateCreateInfo depth_stencil, vk::PipelineMultisampleStateCreateInfo multisampling, vk::PipelineViewportStateCreateInfo viewport_state, vk::PipelineColorBlendStateCreateInfo color_blending, vk::Format depth_format)
